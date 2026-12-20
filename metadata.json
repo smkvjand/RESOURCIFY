@@ -1,0 +1,6 @@
+{
+  "name": "RESOURCIFY",
+  "description": "Institutional resource redistribution platform for sharing, discovering, matching, and transferring surplus books, IT equipment, and furniture.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

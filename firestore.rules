@@ -1,0 +1,421 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+    function incoming() {
+      return request.resource.data;
+    }
+    function existing() {
+      return resource.data;
+    }
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    function isVerifiedEmail() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+    function isAdmin() {
+      return isVerifiedEmail() && (
+        request.auth.token.email == 'smkvjand@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // Validation blueprints
+    function isValidUser(data, userId) {
+      return data.keys().hasAll(['uid', 'name', 'role', 'organisationId', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'name', 'role', 'organisationId', 'createdAt'])
+        && data.uid == userId
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.role in ['provider', 'seeker', 'both']
+        && data.organisationId is string && isValidId(data.organisationId)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidUserPrivate(data) {
+      return data.keys().hasAll(['email', 'emailNotifications', 'updatedAt'])
+        && data.keys().hasOnly(['email', 'phone', 'emailNotifications', 'updatedAt'])
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 200
+        && (!('phone' in data) || (data.phone is string && data.phone.size() <= 40))
+        && data.emailNotifications is bool
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidOrganisation(data, orgId) {
+      return data.keys().hasAll(['id', 'name', 'type', 'city', 'state', 'verificationStatus', 'description', 'ownerUid', 'isSample', 'createdAt'])
+        && data.keys().hasOnly(['id', 'name', 'type', 'city', 'state', 'verificationStatus', 'description', 'ownerUid', 'isSample', 'createdAt'])
+        && data.id == orgId
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 140
+        && data.type in ['NGO', 'School', 'College', 'Business', 'Charity', 'Community organisation', 'Other']
+        && data.city is string && data.city.size() >= 2 && data.city.size() <= 80
+        && data.state is string && data.state.size() >= 2 && data.state.size() <= 80
+        && data.verificationStatus in ['unverified', 'pending', 'verified']
+        && data.description is string && data.description.size() <= 600
+        && data.ownerUid is string && data.ownerUid.size() >= 1 && data.ownerUid.size() <= 128
+        && data.isSample is bool
+        && data.createdAt is timestamp;
+    }
+
+    function isValidResource(data, resourceId) {
+      return data.keys().hasAll([
+          'id', 'title', 'description', 'category', 'quantity', 'condition', 'imageUrl',
+          'organisationId', 'organisationName', 'organisationVerified',
+          'city', 'state', 'approxLocation', 'collectionRequirements',
+          'availableFrom', 'availableUntil', 'status', 'createdBy', 'isSample', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'title', 'description', 'category', 'quantity', 'condition', 'imageUrl',
+          'organisationId', 'organisationName', 'organisationVerified',
+          'city', 'state', 'approxLocation', 'collectionRequirements',
+          'availableFrom', 'availableUntil', 'status', 'createdBy', 'isSample', 'createdAt', 'updatedAt'
+        ])
+        && data.id == resourceId
+        && data.title is string && data.title.size() >= 3 && data.title.size() <= 140
+        && data.description is string && data.description.size() >= 10 && data.description.size() <= 1500
+        && data.category in [
+          'Education and Books', 'Computers and Electronics', 'Furniture',
+          'Office Supplies', 'Sports Equipment', 'Event Materials', 'Household Essentials'
+        ]
+        && data.quantity is number && data.quantity >= 0 && data.quantity <= 100000
+        && data.condition in ['New', 'Like New', 'Good', 'Fair']
+        && data.imageUrl is string && data.imageUrl.size() <= 1000
+        && data.organisationId is string && isValidId(data.organisationId)
+        && data.organisationName is string && data.organisationName.size() >= 2 && data.organisationName.size() <= 140
+        && data.organisationVerified is bool
+        && data.city is string && data.city.size() >= 2 && data.city.size() <= 80
+        && data.state is string && data.state.size() >= 2 && data.state.size() <= 80
+        && data.approxLocation is string && data.approxLocation.size() <= 140
+        && data.collectionRequirements is string && data.collectionRequirements.size() <= 600
+        && data.availableFrom is string && data.availableFrom.size() <= 30
+        && data.availableUntil is string && data.availableUntil.size() <= 30
+        && data.status in ['available', 'reserved', 'transferred', 'removed']
+        && data.createdBy is string && data.createdBy.size() >= 1 && data.createdBy.size() <= 128
+        && data.isSample is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidRequest(data, requestId) {
+      return data.keys().hasAll([
+          'id', 'resourceId', 'resourceTitle', 'requesterOrganisationId', 'requesterOrgName',
+          'providerOrganisationId', 'providerOrgName', 'quantity', 'message',
+          'status', 'createdBy', 'providerOwnerUid', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'resourceId', 'resourceTitle', 'requesterOrganisationId', 'requesterOrgName',
+          'providerOrganisationId', 'providerOrgName', 'quantity', 'message',
+          'status', 'createdBy', 'providerOwnerUid', 'createdAt', 'updatedAt'
+        ])
+        && data.id == requestId
+        && data.resourceId is string && isValidId(data.resourceId)
+        && data.resourceTitle is string && data.resourceTitle.size() >= 1 && data.resourceTitle.size() <= 140
+        && data.requesterOrganisationId is string && isValidId(data.requesterOrganisationId)
+        && data.requesterOrgName is string && data.requesterOrgName.size() >= 1 && data.requesterOrgName.size() <= 140
+        && data.providerOrganisationId is string && isValidId(data.providerOrganisationId)
+        && data.providerOrgName is string && data.providerOrgName.size() >= 1 && data.providerOrgName.size() <= 140
+        && data.quantity is number && data.quantity >= 1 && data.quantity <= 100000
+        && data.message is string && data.message.size() <= 800
+        && data.status in ['requested', 'approved', 'rejected', 'cancelled']
+        && data.createdBy is string && data.createdBy.size() >= 1 && data.createdBy.size() <= 128
+        && data.providerOwnerUid is string && data.providerOwnerUid.size() >= 1 && data.providerOwnerUid.size() <= 128
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidResourceNeed(data, needId) {
+      return data.keys().hasAll([
+          'id', 'organisationId', 'organisationName', 'title', 'category',
+          'quantity', 'city', 'state', 'requiredBy', 'description', 'status',
+          'createdBy', 'isSample', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'organisationId', 'organisationName', 'title', 'category',
+          'quantity', 'city', 'state', 'requiredBy', 'description', 'status',
+          'createdBy', 'isSample', 'createdAt'
+        ])
+        && data.id == needId
+        && data.organisationId is string && isValidId(data.organisationId)
+        && data.organisationName is string && data.organisationName.size() >= 1 && data.organisationName.size() <= 140
+        && data.title is string && data.title.size() >= 3 && data.title.size() <= 140
+        && data.category in [
+          'Education and Books', 'Computers and Electronics', 'Furniture',
+          'Office Supplies', 'Sports Equipment', 'Event Materials', 'Household Essentials'
+        ]
+        && data.quantity is number && data.quantity >= 1 && data.quantity <= 100000
+        && data.city is string && data.city.size() >= 2 && data.city.size() <= 80
+        && data.state is string && data.state.size() >= 2 && data.state.size() <= 80
+        && data.requiredBy is string && data.requiredBy.size() <= 30
+        && data.description is string && data.description.size() <= 1000
+        && data.status in ['open', 'matched', 'fulfilled', 'cancelled']
+        && data.createdBy is string && data.createdBy.size() >= 1 && data.createdBy.size() <= 128
+        && data.isSample is bool
+        && data.createdAt is timestamp;
+    }
+
+    function isValidTransfer(data, transferId) {
+      return data.keys().hasAll([
+          'id', 'resourceId', 'resourceTitle', 'requestId',
+          'providerOrganisationId', 'providerOrgName', 'recipientOrganisationId', 'recipientOrgName',
+          'providerOwnerUid', 'recipientOwnerUid', 'quantity', 'status',
+          'scheduledDate', 'handoverCode', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'resourceId', 'resourceTitle', 'requestId',
+          'providerOrganisationId', 'providerOrgName', 'recipientOrganisationId', 'recipientOrgName',
+          'providerOwnerUid', 'recipientOwnerUid', 'quantity', 'status',
+          'scheduledDate', 'handoverCode', 'createdAt', 'updatedAt'
+        ])
+        && data.id == transferId
+        && data.resourceId is string && isValidId(data.resourceId)
+        && data.resourceTitle is string && data.resourceTitle.size() >= 1 && data.resourceTitle.size() <= 140
+        && data.requestId is string && isValidId(data.requestId)
+        && data.providerOrganisationId is string && isValidId(data.providerOrganisationId)
+        && data.providerOrgName is string && data.providerOrgName.size() >= 1 && data.providerOrgName.size() <= 140
+        && data.recipientOrganisationId is string && isValidId(data.recipientOrganisationId)
+        && data.recipientOrgName is string && data.recipientOrgName.size() >= 1 && data.recipientOrgName.size() <= 140
+        && data.providerOwnerUid is string && data.providerOwnerUid.size() >= 1 && data.providerOwnerUid.size() <= 128
+        && data.recipientOwnerUid is string && data.recipientOwnerUid.size() >= 1 && data.recipientOwnerUid.size() <= 128
+        && data.quantity is number && data.quantity >= 1 && data.quantity <= 100000
+        && data.status in ['requested', 'approved', 'scheduled', 'completed', 'cancelled']
+        && data.scheduledDate is string && data.scheduledDate.size() <= 30
+        && data.handoverCode is string && data.handoverCode.size() <= 24
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSavedResource(data) {
+      return data.keys().hasAll(['userId', 'resourceId', 'createdAt'])
+        && data.keys().hasOnly(['userId', 'resourceId', 'createdAt'])
+        && data.userId == request.auth.uid
+        && data.resourceId is string && isValidId(data.resourceId)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidReport(data, reportId) {
+      return data.keys().hasAll(['id', 'resourceId', 'reporterUid', 'reason', 'status', 'createdAt'])
+        && data.keys().hasOnly(['id', 'resourceId', 'reporterUid', 'reason', 'status', 'createdAt'])
+        && data.id == reportId
+        && data.resourceId is string && isValidId(data.resourceId)
+        && data.reporterUid == request.auth.uid
+        && data.reason is string && data.reason.size() >= 5 && data.reason.size() <= 500
+        && data.status in ['open', 'reviewed', 'resolved']
+        && data.createdAt is timestamp;
+    }
+
+    // Admins registry (server/console managed)
+    match /admins/{adminUid} {
+      allow get: if isValidId(adminUid) && (isOwner(adminUid) || isAdmin());
+      allow list, create, update, delete: if false;
+    }
+
+    // Users (public-safe role & org linkage)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isSignedIn() && isValidId(userId) && isOwner(userId)
+        && isValidUser(incoming(), userId)
+        && incoming().createdAt == request.time;
+      allow update: if isSignedIn() && isValidId(userId) && isValidUser(incoming(), userId) && (
+        (isOwner(userId)
+          && incoming().createdAt == existing().createdAt
+          && incoming().uid == existing().uid
+          && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'role', 'organisationId']))
+        || isAdmin()
+      );
+      allow delete: if isValidId(userId) && isAdmin();
+
+      // PII isolated subcollection
+      match /private/{docId} {
+        allow get: if isValidId(userId) && isValidId(docId) && (isOwner(userId) || isAdmin());
+        allow list: if isAdmin();
+        allow create: if isSignedIn() && isValidId(userId) && isValidId(docId)
+          && isOwner(userId) && isValidUserPrivate(incoming())
+          && incoming().updatedAt == request.time;
+        allow update: if isSignedIn() && isValidId(userId) && isValidId(docId)
+          && (isOwner(userId) || isAdmin())
+          && isValidUserPrivate(incoming())
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['phone', 'emailNotifications', 'updatedAt']);
+        allow delete: if isValidId(userId) && isValidId(docId) && isAdmin();
+      }
+    }
+
+    // Organisations
+    match /organisations/{orgId} {
+      allow get: if isValidId(orgId);
+      allow list: if true;
+      allow create: if isVerifiedEmail() && isValidId(orgId)
+        && isValidOrganisation(incoming(), orgId)
+        && incoming().ownerUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && (incoming().verificationStatus in ['unverified', 'pending'] || isAdmin());
+      allow update: if isVerifiedEmail() && isValidId(orgId) && isValidOrganisation(incoming(), orgId) && (
+        (existing().ownerUid == request.auth.uid
+          && incoming().ownerUid == existing().ownerUid
+          && incoming().createdAt == existing().createdAt
+          && incoming().verificationStatus in ['unverified', 'pending']
+          && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'type', 'city', 'state', 'description', 'verificationStatus']))
+        || isAdmin()
+      );
+      allow delete: if isValidId(orgId) && isAdmin();
+    }
+
+    // Resources (publicly discoverable surplus listings)
+    match /resources/{resourceId} {
+      allow get: if isValidId(resourceId);
+      allow list: if resource.data.status != 'removed' || isAdmin();
+      allow create: if isVerifiedEmail() && isValidId(resourceId)
+        && isValidResource(incoming(), resourceId)
+        && incoming().createdBy == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/organisations/$(incoming().organisationId))
+        && (
+          incoming().organisationVerified == false
+          || isAdmin()
+          || get(/databases/$(database)/documents/organisations/$(incoming().organisationId)).data.verificationStatus == 'verified'
+        );
+      allow update: if isVerifiedEmail() && isValidId(resourceId) && isValidResource(incoming(), resourceId) && (
+        (existing().createdBy == request.auth.uid
+          && incoming().createdBy == existing().createdBy
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'title', 'description', 'category', 'quantity', 'condition', 'imageUrl',
+            'city', 'state', 'approxLocation', 'collectionRequirements',
+            'availableFrom', 'availableUntil', 'status', 'updatedAt'
+          ]))
+        || isAdmin()
+      );
+      allow delete: if isValidId(resourceId) && (
+        (isVerifiedEmail() && existing().createdBy == request.auth.uid) || isAdmin()
+      );
+    }
+
+    // Direct resource requests
+    match /requests/{requestId} {
+      allow get: if isValidId(requestId) && isSignedIn() && (
+        existing().createdBy == request.auth.uid ||
+        existing().providerOwnerUid == request.auth.uid ||
+        isAdmin()
+      );
+      allow list: if isSignedIn() && (
+        resource.data.createdBy == request.auth.uid ||
+        resource.data.providerOwnerUid == request.auth.uid ||
+        isAdmin()
+      );
+      allow create: if isVerifiedEmail() && isValidId(requestId)
+        && isValidRequest(incoming(), requestId)
+        && incoming().createdBy == request.auth.uid
+        && incoming().status == 'requested'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/resources/$(incoming().resourceId));
+      allow update: if isVerifiedEmail() && isValidId(requestId) && isValidRequest(incoming(), requestId)
+        && existing().status == 'requested'
+        && incoming().createdBy == existing().createdBy
+        && incoming().providerOwnerUid == existing().providerOwnerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (existing().providerOwnerUid == request.auth.uid
+            && incoming().status in ['approved', 'rejected']
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']))
+          || (existing().createdBy == request.auth.uid
+            && incoming().status == 'cancelled'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']))
+          || isAdmin()
+        );
+      allow delete: if isValidId(requestId) && isAdmin();
+    }
+
+    // Open community resource needs (used by matching engine)
+    match /resourceNeeds/{needId} {
+      allow get: if isValidId(needId);
+      allow list: if true;
+      allow create: if isVerifiedEmail() && isValidId(needId)
+        && isValidResourceNeed(incoming(), needId)
+        && incoming().createdBy == request.auth.uid
+        && incoming().status == 'open'
+        && incoming().createdAt == request.time;
+      allow update: if isVerifiedEmail() && isValidId(needId) && isValidResourceNeed(incoming(), needId) && (
+        (existing().createdBy == request.auth.uid
+          && incoming().createdBy == existing().createdBy
+          && incoming().createdAt == existing().createdAt
+          && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'quantity', 'requiredBy', 'description', 'status']))
+        || isAdmin()
+      );
+      allow delete: if isValidId(needId) && (
+        (isVerifiedEmail() && existing().createdBy == request.auth.uid) || isAdmin()
+      );
+    }
+
+    // Transfers & handovers
+    match /transfers/{transferId} {
+      allow get: if isValidId(transferId) && isSignedIn() && (
+        existing().providerOwnerUid == request.auth.uid ||
+        existing().recipientOwnerUid == request.auth.uid ||
+        isAdmin()
+      );
+      allow list: if isSignedIn() && (
+        resource.data.providerOwnerUid == request.auth.uid ||
+        resource.data.recipientOwnerUid == request.auth.uid ||
+        isAdmin()
+      );
+      allow create: if isVerifiedEmail() && isValidId(transferId)
+        && isValidTransfer(incoming(), transferId)
+        && (incoming().providerOwnerUid == request.auth.uid || isAdmin())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedEmail() && isValidId(transferId) && isValidTransfer(incoming(), transferId)
+        && !(existing().status in ['completed', 'cancelled'])
+        && incoming().createdAt == existing().createdAt
+        && incoming().providerOwnerUid == existing().providerOwnerUid
+        && incoming().recipientOwnerUid == existing().recipientOwnerUid
+        && incoming().updatedAt == request.time
+        && (
+          ((existing().providerOwnerUid == request.auth.uid || existing().recipientOwnerUid == request.auth.uid)
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'scheduledDate', 'updatedAt']))
+          || isAdmin()
+        );
+      allow delete: if isValidId(transferId) && isAdmin();
+    }
+
+    // Saved resources (bookmarks)
+    match /savedResources/{saveId} {
+      allow get: if isValidId(saveId) && isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isVerifiedEmail() && isValidId(saveId)
+        && isValidSavedResource(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(saveId) && isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+    }
+
+    // Listing moderation reports
+    match /reports/{reportId} {
+      allow get: if isValidId(reportId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isVerifiedEmail() && isValidId(reportId)
+        && isValidReport(incoming(), reportId)
+        && incoming().status == 'open'
+        && incoming().createdAt == request.time;
+      allow update: if isValidId(reportId) && isAdmin()
+        && isValidReport(incoming(), reportId)
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status']);
+      allow delete: if isValidId(reportId) && isAdmin();
+    }
+  }
+}

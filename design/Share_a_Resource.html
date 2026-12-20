@@ -1,0 +1,366 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Share a Resource — RESOURCIFY</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d8855b61636e8f51===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-porcelain': '#F7F7F3',
+        'soft-white': '#FFFFFF',
+        'deep-forest': '#193C32',
+        'muted-sage': '#DCE9DF',
+        'graphite': '#262B29',
+        'soft-grey': '#898F8A',
+        'accent-lime': '#E3ECC8',
+        'accent-lime-ink': '#3E5219',
+        'accent-yellow': '#F7ECC6',
+        'accent-yellow-ink': '#6E5200',
+        'accent-sky': '#DFEEF7',
+        'accent-sky-ink': '#1E5170',
+        'accent-lavender': '#EAE6F5',
+        'accent-lavender-ink': '#4A3E73',
+        'status-pending': '#8A6200',
+        'status-pending-bg': '#F7ECC6',
+        'status-success': '#193C32',
+        'status-success-bg': '#DCE9DF',
+        'light-primary': '#193C32',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCE9DF',
+        'light-on-primary-container': '#193C32',
+        'light-secondary': '#4C5E56',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE9DF',
+        'light-on-secondary-container': '#262B29',
+        'light-tertiary': '#1E5170',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F7F3',
+        'light-on-background': '#262B29',
+        'light-surface': '#F7F7F3',
+        'light-on-surface': '#262B29',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F2EC',
+        'light-surface-container': '#EAECE4',
+        'light-surface-container-high': '#E3E6DD',
+        'light-surface-container-highest': '#DCE9DF',
+        'light-surface-variant': '#DCE9DF',
+        'light-on-surface-variant': '#5C635E',
+        'light-outline': '#898F8A',
+        'light-outline-variant': '#DDE1DA',
+        'light-inverse-surface': '#262B29',
+        'light-inverse-on-surface': '#F7F7F3',
+        'dark-primary': '#9CCCB7',
+        'dark-on-primary': '#0E2820',
+        'dark-primary-container': '#193C32',
+        'dark-on-primary-container': '#DCE9DF',
+        'dark-secondary': '#B3C7BC',
+        'dark-on-secondary': '#1B2E26',
+        'dark-secondary-container': '#273C33',
+        'dark-on-secondary-container': '#DCE9DF',
+        'dark-tertiary': '#A8D0EA',
+        'dark-on-tertiary': '#123449',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121514',
+        'dark-on-background': '#EAECE6',
+        'dark-surface': '#121514',
+        'dark-on-surface': '#EAECE6',
+        'dark-surface-container-lowest': '#191D1B',
+        'dark-surface-container-low': '#1F2422',
+        'dark-surface-container': '#262B29',
+        'dark-surface-container-high': '#2E3431',
+        'dark-surface-container-highest': '#373E3A',
+        'dark-surface-variant': '#2B3630',
+        'dark-on-surface-variant': '#B5BCB7',
+        'dark-outline': '#898F8A',
+        'dark-outline-variant': '#353B38',
+        'dark-inverse-surface': '#EAECE6',
+        'dark-inverse-on-surface': '#262B29',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'DEFAULT': '14px',
+        'md': '18px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-1.1px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.7px', fontWeight: '500' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '500' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-md': ['15px', { lineHeight: '21px', letterSpacing: '-0.1px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '25px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.15px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface font-body antialiased min-h-screen transition-colors duration-state-change">
+
+  <!-- Desktop Floating Liquid Glass Navigation (Identical Shell) -->
+  <div class="hidden lg:block sticky top-4 z-40 px-gutter-lg">
+    <header class="max-w-7xl mx-auto bg-light-surface-container-lowest/75 dark:bg-dark-surface-container-lowest/75 backdrop-blur-xl border border-soft-white/70 dark:border-dark-outline-variant/60 shadow-lg rounded-full px-3 py-2 flex items-center justify-between gap-4">
+      <a href="#home" class="flex items-center gap-2.5 pl-1 pr-2 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <span class="w-8 h-8 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center">
+          <svg class="w-[1em] h-[1em] shrink-0 text-title-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>
+        </span>
+        <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface tracking-tight">RESOURCIFY</span>
+      </a>
+
+      <nav class="flex items-center gap-1" aria-label="Primary navigation">
+        <a href="#home" class="px-3.5 py-1.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-body text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Home</span>
+        </a>
+        <a href="#discover" class="px-3.5 py-1.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-body text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Discover</span>
+        </a>
+        <a href="#share" aria-current="page" class="px-3.5 py-1.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Share Resources</span>
+        </a>
+        <a href="#requests" class="px-3.5 py-1.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-body text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Requests</span>
+        </a>
+        <a href="#matches" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-body text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Matches</span>
+          <span data-design-text-token="label-sm" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-mono text-label-sm tabular-nums">3</span>
+        </a>
+        <a href="#transfers" class="px-3.5 py-1.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-body text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Transfers</span>
+        </a>
+        <a href="#impact" class="px-3.5 py-1.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-body text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Impact</span>
+        </a>
+        <a href="#profile" class="px-3.5 py-1.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-body text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Profile</span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-2 pr-1">
+        <button id="theme-toggle-desktop" type="button" aria-label="Toggle dark appearance" class="w-9 h-9 rounded-full bg-light-surface-container-low/80 dark:bg-dark-surface-container/80 text-light-on-surface dark:text-dark-on-surface flex items-center justify-center hover:bg-light-surface-container active:scale-95 transition-all duration-state-change">
+          <svg class="w-[1em] h-[1em] shrink-0 icon-theme text-title-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+        </button>
+        <div class="flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-light-primary-container/80 dark:bg-dark-primary-container/80">
+          <span class="w-7 h-7 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center font-body text-label-md">GF</span>
+          <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-primary-container dark:text-dark-on-primary-container">Greenfield</span>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <!-- Mobile Minimal Top Header -->
+  <header class="lg:hidden sticky top-0 z-30 bg-light-surface/80 dark:bg-dark-surface/80 backdrop-blur-xl px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <span class="w-8 h-8 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center">
+        <svg class="w-[1em] h-[1em] shrink-0 text-title-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>
+      </span>
+      <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">RESOURCIFY</span>
+    </div>
+    <button id="theme-toggle-mobile" type="button" aria-label="Toggle dark appearance" class="w-9 h-9 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest shadow-sm text-light-on-surface dark:text-dark-on-surface flex items-center justify-center">
+      <svg class="w-[1em] h-[1em] shrink-0 icon-theme text-title-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+    </button>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-gutter-md lg:px-gutter-lg pt-6 lg:pt-10 pb-28 lg:pb-16 space-y-gutter-lg">
+
+    <!-- Editorial Header -->
+    <section class="space-y-1.5 px-1">
+      <h1 data-design-text-token="display-lg" class="font-headline text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">Share a resource.</h1>
+      <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">Upload a photo and let AI draft the listing details in seconds.</p>
+    </section>
+
+    <!-- 2-Column Editorial Workflow -->
+    <form class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start" onsubmit="return false;">
+
+      <!-- Left: Large Drag & Drop Photo Upload + AI Assistant -->
+      <section class="lg:col-span-5 space-y-gutter-md">
+        <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest rounded-xl p-5 shadow-sm space-y-4">
+          <div class="relative rounded-lg overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCOHBr7X8VLTge4ME3qJIlQumiWf9c4YRpBMXeLS8QliAJJsnCfxKoP1DlyKozlFybiZfH_N5I5ttXXvhFh6NOmPBxpoBlGhKi6AIyadudtxIeMVW3EE_1ZCy3h1pINhGR4Ckhv6TnFnDg-qYwxFJcMsqdDKvWi8vloezsUjyd0wjZoJZmBfXt-kojz6EHfZyOdB-YdoTtHMmUEPMw3cXl-VgYWEmYTyuBNUzI3YmawFBU3rtM4xbRrARg" alt="Uploaded photo of ergonomic study chairs" class="w-full h-64 object-cover" data-stitch-original-src="9978be6ca9b8fcf4===../../images/office_furniture.jpg">
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-light-surface-container-lowest/85 dark:bg-dark-surface-container-lowest/85 backdrop-blur-md text-light-on-surface dark:text-dark-on-surface font-body text-label-sm">Photo 1 of 3</span>
+          </div>
+
+          <label class="flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low/60 dark:bg-dark-surface-container-low/60 p-5 text-center cursor-pointer hover:bg-light-surface-container-low transition-colors">
+            <span class="w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest shadow-sm text-light-primary dark:text-dark-primary flex items-center justify-center">
+              <svg class="w-[1em] h-[1em] shrink-0 text-title-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" x2="12" y1="3" y2="15"></line></svg>
+            </span>
+            <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface dark:text-dark-on-surface">Drop more photos or browse</span>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">JPG or PNG up to 10 MB</span>
+            <input type="file" accept="image/*" multiple class="sr-only">
+          </label>
+
+          <button id="ai-suggest-btn" type="button" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-accent-lavender dark:bg-dark-surface-container-high text-accent-lavender-ink dark:text-dark-on-surface font-body text-label-lg hover:opacity-95 active:scale-[0.98] transition-all">
+            <svg class="w-[1em] h-[1em] shrink-0 text-title-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path></svg>
+            <span data-design-text-token="label-lg">Generate Description with AI</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Right: Clean Rounded Inputs & Selectors -->
+      <section class="lg:col-span-7 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest rounded-xl p-6 lg:p-8 shadow-sm space-y-6">
+        <div class="space-y-2">
+          <label for="res-name" data-design-text-token="label-lg" class="block font-body text-label-lg text-light-on-surface dark:text-dark-on-surface">Resource name</label>
+          <input id="res-name" type="text" value="30 Ergonomic Study Chairs" class="w-full rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border-0 px-5 py-3 text-body-md text-light-on-surface dark:text-dark-on-surface focus:ring-2 focus:ring-light-primary">
+        </div>
+
+        <div class="space-y-2">
+          <span data-design-text-token="label-lg" class="block font-body text-label-lg text-light-on-surface dark:text-dark-on-surface">Category</span>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="px-4 py-2 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-md">Education &amp; Books</button>
+            <button type="button" class="px-4 py-2 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-md">Computers &amp; IT</button>
+            <button type="button" class="px-4 py-2 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-md">Furniture</button>
+            <button type="button" class="px-4 py-2 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-md">Office Supplies</button>
+            <button type="button" class="px-4 py-2 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-md">Event Materials</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="space-y-2">
+            <label for="res-qty" data-design-text-token="label-lg" class="block font-body text-label-lg text-light-on-surface dark:text-dark-on-surface">Quantity</label>
+            <input id="res-qty" type="number" value="30" class="w-full rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border-0 px-5 py-3 text-body-md font-mono tabular-nums text-light-on-surface dark:text-dark-on-surface focus:ring-2 focus:ring-light-primary">
+          </div>
+          <div class="space-y-2">
+            <label for="res-city" data-design-text-token="label-lg" class="block font-body text-label-lg text-light-on-surface dark:text-dark-on-surface">Pickup city</label>
+            <select id="res-city" class="w-full rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border-0 px-5 py-3 text-body-md text-light-on-surface dark:text-dark-on-surface focus:ring-2 focus:ring-light-primary">
+              <option>Mumbai</option>
+              <option>Hyderabad</option>
+              <option>Bengaluru</option>
+              <option>Delhi</option>
+              <option>Gwalior</option>
+            </select>
+          </div>
+          <div class="space-y-2">
+            <label for="res-date" data-design-text-token="label-lg" class="block font-body text-label-lg text-light-on-surface dark:text-dark-on-surface">Available from</label>
+            <input id="res-date" type="date" value="2026-12-22" class="w-full rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border-0 px-5 py-3 text-body-md text-light-on-surface dark:text-dark-on-surface focus:ring-2 focus:ring-light-primary">
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <span data-design-text-token="label-lg" class="block font-body text-label-lg text-light-on-surface dark:text-dark-on-surface">Condition</span>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="px-4 py-2 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-md">New</button>
+            <button type="button" class="px-4 py-2 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-md">Like New</button>
+            <button type="button" class="px-4 py-2 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-md">Good</button>
+            <button type="button" class="px-4 py-2 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-md">Fair</button>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <label for="res-desc" data-design-text-token="label-lg" class="block font-body text-label-lg text-light-on-surface dark:text-dark-on-surface">Description</label>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-accent-lavender-ink dark:text-dark-primary">AI suggested · editable</span>
+          </div>
+          <textarea id="res-desc" rows="3" class="w-full rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border-0 px-4 py-3 text-body-md text-light-on-surface dark:text-dark-on-surface focus:ring-2 focus:ring-light-primary">Thirty breathable mesh-back study chairs with adjustable height and intact casters, used for a three-month design workshop. Ideal for a school library or community study room.</textarea>
+        </div>
+
+        <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-light-outline-variant/50 dark:border-dark-outline-variant/50">
+          <p data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Posting as Greenfield Foundation · Verified NGO</p>
+          <button type="submit" class="px-6 py-3 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg hover:opacity-95 active:scale-95 transition-all">
+            <span data-design-text-token="label-lg">Publish Resource</span>
+          </button>
+        </div>
+      </section>
+    </form>
+  </main>
+
+  <!-- Mobile Floating Bottom Liquid Glass Dock (Identical Shell) -->
+  <nav class="lg:hidden fixed bottom-4 inset-x-4 z-40 bg-light-surface-container-lowest/95 dark:bg-dark-surface-container-lowest/95 backdrop-blur-xl border border-soft-white/70 dark:border-dark-outline-variant/60 shadow-xl rounded-full px-2 py-1.5 flex items-center justify-around" aria-label="Mobile navigation">
+    <a href="#home" class="min-w-0 flex flex-col items-center gap-0.5 px-3 py-1 rounded-full text-light-on-surface dark:text-dark-on-surface">
+      <svg class="w-[1em] h-[1em] shrink-0 text-title-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+      <span data-design-text-token="label-sm" class="font-body text-label-sm">Home</span>
+    </a>
+    <a href="#discover" class="min-w-0 flex flex-col items-center gap-0.5 px-3 py-1 rounded-full text-light-on-surface dark:text-dark-on-surface">
+      <svg class="w-[1em] h-[1em] shrink-0 text-title-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+      <span data-design-text-token="label-sm" class="font-body text-label-sm">Discover</span>
+    </a>
+    <a href="#share" aria-current="page" class="min-w-0 flex flex-col items-center gap-0.5 px-3 py-1 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-primary dark:text-dark-primary">
+      <svg class="w-[1em] h-[1em] shrink-0 text-title-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M8 12h8"></path><path d="M12 8v8"></path></svg>
+      <span data-design-text-token="label-sm" class="font-body text-label-sm">Share</span>
+    </a>
+    <a href="#matches" class="min-w-0 flex flex-col items-center gap-0.5 px-3 py-1 rounded-full text-light-on-surface dark:text-dark-on-surface">
+      <svg class="w-[1em] h-[1em] shrink-0 text-title-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path></svg>
+      <span data-design-text-token="label-sm" class="font-body text-label-sm">Matches</span>
+    </a>
+    <a href="#profile" class="min-w-0 flex flex-col items-center gap-0.5 px-3 py-1 rounded-full text-light-on-surface dark:text-dark-on-surface">
+      <svg class="w-[1em] h-[1em] shrink-0 text-title-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+      <span data-design-text-token="label-sm" class="font-body text-label-sm">Profile</span>
+    </a>
+  </nav>
+
+  <script>
+    const root = document.documentElement;
+    const toggleBtns = [document.getElementById('theme-toggle-desktop'), document.getElementById('theme-toggle-mobile')];
+    toggleBtns.forEach(btn => {
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        const isDark = root.classList.toggle('dark');
+        toggleBtns.forEach(b => {
+          if (!b) return;
+          const icon = b.querySelector('.icon-theme');
+          if (icon) icon.innerHTML = isDark ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>' : '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
+        });
+      });
+    });
+  </script>
+
+
+</body></html>

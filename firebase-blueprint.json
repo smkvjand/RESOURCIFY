@@ -1,0 +1,207 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public-safe user role and organisation linkage without PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["provider", "seeker", "both"] },
+        "organisationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "role", "organisationId", "createdAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Private PII and notification preferences isolated to owner or admin.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "emailNotifications": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "emailNotifications", "updatedAt"]
+    },
+    "Organisation": {
+      "title": "Organisation",
+      "description": "Verified or pending community organisation profile.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "type": { "type": "string", "enum": ["NGO", "School", "College", "Business", "Charity", "Community organisation", "Other"] },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "state": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "verificationStatus": { "type": "string", "enum": ["unverified", "pending", "verified"] },
+        "description": { "type": "string", "maxLength": 600 },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "isSample": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "type", "city", "state", "verificationStatus", "description", "ownerUid", "createdAt"]
+    },
+    "Resource": {
+      "title": "Resource",
+      "description": "Surplus resource listing available for redistribution.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 1500 },
+        "category": { "type": "string", "enum": ["Education and Books", "Computers and Electronics", "Furniture", "Office Supplies", "Sports Equipment", "Event Materials", "Household Essentials"] },
+        "quantity": { "type": "number" },
+        "condition": { "type": "string", "enum": ["New", "Like New", "Good", "Fair"] },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "organisationId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "organisationName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "organisationVerified": { "type": "boolean" },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "state": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "approxLocation": { "type": "string", "maxLength": 140 },
+        "collectionRequirements": { "type": "string", "maxLength": 600 },
+        "availableFrom": { "type": "string", "maxLength": 30 },
+        "availableUntil": { "type": "string", "maxLength": 30 },
+        "status": { "type": "string", "enum": ["available", "reserved", "transferred", "removed"] },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "isSample": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "description", "category", "quantity", "condition", "imageUrl", "organisationId", "organisationName", "city", "state", "availableFrom", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "ResourceRequest": {
+      "title": "ResourceRequest",
+      "description": "Direct request from a seeker organisation for a listed resource.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "resourceId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "resourceTitle": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "requesterOrganisationId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "requesterOrgName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "providerOrganisationId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "providerOrgName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "quantity": { "type": "number" },
+        "message": { "type": "string", "maxLength": 800 },
+        "status": { "type": "string", "enum": ["requested", "approved", "rejected", "cancelled"] },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "providerOwnerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "resourceId", "resourceTitle", "requesterOrganisationId", "requesterOrgName", "providerOrganisationId", "providerOrgName", "quantity", "message", "status", "createdBy", "providerOwnerUid", "createdAt", "updatedAt"]
+    },
+    "ResourceNeed": {
+      "title": "ResourceNeed",
+      "description": "Open resource requirement submitted by an organisation for matching.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "organisationId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "organisationName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "category": { "type": "string", "enum": ["Education and Books", "Computers and Electronics", "Furniture", "Office Supplies", "Sports Equipment", "Event Materials", "Household Essentials"] },
+        "quantity": { "type": "number" },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "state": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "requiredBy": { "type": "string", "maxLength": 30 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["open", "matched", "fulfilled", "cancelled"] },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "isSample": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "organisationId", "organisationName", "title", "category", "quantity", "city", "state", "requiredBy", "description", "status", "createdBy", "createdAt"]
+    },
+    "Transfer": {
+      "title": "Transfer",
+      "description": "Coordinated handover tracking between provider and recipient organisations.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "resourceId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "resourceTitle": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "requestId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "providerOrganisationId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "providerOrgName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "recipientOrganisationId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "recipientOrgName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "providerOwnerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "recipientOwnerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "quantity": { "type": "number" },
+        "status": { "type": "string", "enum": ["requested", "approved", "scheduled", "completed", "cancelled"] },
+        "scheduledDate": { "type": "string", "maxLength": 30 },
+        "handoverCode": { "type": "string", "maxLength": 24 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "resourceId", "resourceTitle", "requestId", "providerOrganisationId", "providerOrgName", "recipientOrganisationId", "recipientOrgName", "providerOwnerUid", "recipientOwnerUid", "quantity", "status", "scheduledDate", "handoverCode", "createdAt", "updatedAt"]
+    },
+    "SavedResource": {
+      "title": "SavedResource",
+      "description": "User bookmark for a resource listing.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "resourceId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "resourceId", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Moderation report for a resource listing.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "resourceId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reporterUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reason": { "type": "string", "minLength": 5, "maxLength": 500 },
+        "status": { "type": "string", "enum": ["open", "reviewed", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "resourceId", "reporterUid", "reason", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Public-safe user profile and role."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Owner/admin isolated PII and notification preferences."
+    },
+    "/organisations/{orgId}": {
+      "schema": { "$ref": "#/entities/Organisation" },
+      "description": "Organisations participating in resource redistribution."
+    },
+    "/resources/{resourceId}": {
+      "schema": { "$ref": "#/entities/Resource" },
+      "description": "Listed surplus resources."
+    },
+    "/requests/{requestId}": {
+      "schema": { "$ref": "#/entities/ResourceRequest" },
+      "description": "Incoming and outgoing requests on listed resources."
+    },
+    "/resourceNeeds/{needId}": {
+      "schema": { "$ref": "#/entities/ResourceNeed" },
+      "description": "Open needs submitted by organisations for matching."
+    },
+    "/transfers/{transferId}": {
+      "schema": { "$ref": "#/entities/Transfer" },
+      "description": "Tracked resource transfers and handover confirmations."
+    },
+    "/savedResources/{saveId}": {
+      "schema": { "$ref": "#/entities/SavedResource" },
+      "description": "Bookmarks saved by authenticated users."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "Moderation reports visible only to admins."
+    }
+  }
+}
