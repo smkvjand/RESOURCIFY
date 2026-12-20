@@ -5,10 +5,36 @@ import {
   getDocFromServer,
   getFirestore,
 } from "firebase/firestore";
-import firebaseConfig from "../../../firebase-applet-config.json";
+import localFirebaseConfig from "virtual:firebase-applet-config";
+
+const firebaseConfig = {
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || localFirebaseConfig.apiKey || "",
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || localFirebaseConfig.authDomain || "",
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || localFirebaseConfig.projectId || "",
+  storageBucket:
+    import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || localFirebaseConfig.storageBucket || "",
+  messagingSenderId:
+    import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID ||
+    localFirebaseConfig.messagingSenderId ||
+    "",
+  appId: import.meta.env.VITE_FIREBASE_APP_ID || localFirebaseConfig.appId || "",
+  measurementId:
+    import.meta.env.VITE_FIREBASE_MEASUREMENT_ID || localFirebaseConfig.measurementId || "",
+};
+
+const firestoreDatabaseId =
+  import.meta.env.VITE_FIREBASE_DATABASE_ID || localFirebaseConfig.firestoreDatabaseId || "";
+
+if (!firebaseConfig.apiKey || !firebaseConfig.projectId) {
+  console.error(
+    "Missing Firebase configuration. Set VITE_FIREBASE_API_KEY, VITE_FIREBASE_AUTH_DOMAIN, VITE_FIREBASE_PROJECT_ID, VITE_FIREBASE_STORAGE_BUCKET, VITE_FIREBASE_MESSAGING_SENDER_ID, VITE_FIREBASE_APP_ID, and (if non-default) VITE_FIREBASE_DATABASE_ID."
+  );
+}
 
 export const firebaseApp = initializeApp(firebaseConfig);
-export const db = getFirestore(firebaseApp, firebaseConfig.firestoreDatabaseId);
+export const db = firestoreDatabaseId
+  ? getFirestore(firebaseApp, firestoreDatabaseId)
+  : getFirestore(firebaseApp);
 export const auth = getAuth(firebaseApp);
 export const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: "select_account" });

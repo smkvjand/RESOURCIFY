@@ -5,10 +5,34 @@ import path from 'path';
 import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
+  const rootDir = import.meta.dirname;
   return {
     plugins: [
       react(),
       tailwindcss(),
+      // Loads firebase-applet-config.json when present locally (e.g. AI Studio)
+      // and falls back to an empty object when gitignored (e.g. Vercel CI builds
+      // configured via VITE_FIREBASE_* environment variables).
+      {
+        name: 'optional-firebase-config',
+        resolveId(id: string) {
+          if (id === 'virtual:firebase-applet-config') {
+            return '\0virtual:firebase-applet-config';
+          }
+          return null;
+        },
+        load(id: string) {
+          if (id === '\0virtual:firebase-applet-config') {
+            const configPath = path.resolve(rootDir, 'firebase-applet-config.json');
+            if (fs.existsSync(configPath)) {
+              const raw = fs.readFileSync(configPath, 'utf-8');
+              return `export default ${raw};`;
+            }
+            return 'export default {};';
+          }
+          return null;
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
@@ -19,8 +43,8 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
+          const distDir = path.resolve(rootDir, 'dist');
+          const srcAssets = path.resolve(rootDir, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
@@ -36,7 +60,7 @@ export default defineConfig(() => {
     resolve: {
       dedupe: ['react', 'react-dom'],
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(rootDir, '.'),
       },
     },
     server: {
